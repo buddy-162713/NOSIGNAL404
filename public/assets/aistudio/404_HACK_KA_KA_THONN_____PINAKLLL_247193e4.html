@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NO SIGNAL 404 | The Last Light</title>
+  <script>
+    if (window.location.protocol !== 'file:' && !/\/404\.html$/i.test(window.location.pathname)) {
+      var baseEl = document.createElement('base');
+      baseEl.href = '/';
+      document.head.appendChild(baseEl);
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+
+  <div class="background" id="hauntedBackground" aria-hidden="true"></div>
+  <div class="lamp-flicker-layer" id="lampFlickerLayer" aria-hidden="true">
+    <div class="ceiling-lamp-cone"></div>
+    <div class="ceiling-lamp-bulb"></div>
+    <div class="desk-lantern-glow"></div>
+    <div class="doorway-red-glow"></div>
+  </div>
+  <div class="dark-overlay" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <a href="index.html" class="logo">●NO SIGNAL 404</a>
+      <div class="signal-status" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        SIGNAL UNSTABLE
+      </div>
+    </div>
+    <nav class="topbar-controls" aria-label="Global controls">
+      <button id="soundButton" class="sound-button" type="button" data-sound-toggle aria-pressed="false">
+        ♫ SOUND: OFF
+      </button>
+      <a href="index.html" class="exit-link" id="topExitHome">
+        ⌂ EXIT TO HOME
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="eyebrow">THE LAST LIGHT</div>
+
+      <div class="frequency" id="missingPathBanner">
+        UNKNOWN FREQUENCY // 404
+      </div>
+
+      <h1 class="main-title" id="pageTitle">
+        NO SIGNAL<br>
+        <span>404</span>
+      </h1>
+
+      <div class="vanish-warning">
+        <span class="vanish-subtext">THERE IS NO WAY BACK......if u enter u vanish !</span>
+      </div>
+
+      <div class="blood-warning" role="note">
+        <span class="warning-splatter" aria-hidden="true"></span>
+        <p>DO NOT TURN<br>ON THE SOUND!</p>
+        <span class="warning-drip" aria-hidden="true"></span>
+      </div>
+
+      <div class="signal-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span>
+      </div>
+
+      <div class="haunted-message" id="hauntedMessage" aria-live="polite">
+        YOU WERE NEVER ALONE...
+      </div>
+
+      <p class="description">
+        The signal has vanished.<br>
+        Something is still transmitting.
+      </p>
+
+      <p class="human-explanation">
+        <strong>404 — Page Not Found:</strong> The route <code id="lostRouteLabel">/unknown</code> does not exist on this station.
+        You can escape safely back to Home at any time, or step into the haunted darkness below.
+      </p>
+
+      <div class="action-row">
+        <a href="game.html" id="escapeButton" class="enter-button">
+          ENTER THE NIGHT
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="index.html" class="escape-home-btn" id="heroExitHome">
+          ← RETURN HOME SAFELY
+        </a>
+      </div>
+
+      <div class="tuner-box">
+        <div class="tuner-header">
+          <label for="frequencyDial">EMERGENCY RECEIVER DIAL</label>
+          <span class="tuner-readout" id="tunerReadout">88.0 MHz</span>
+        </div>
+        <input
+          id="frequencyDial"
+          class="tuner-slider"
+          type="range"
+          min="880"
+          max="1080"
+          step="2"
+          value="880"
+          aria-label="Tune emergency radio frequency"
+        >
+        <div class="tuner-transcript" id="tunerTranscript" aria-live="polite">
+          [STATIC] Tune slowly toward 104.4 MHz to intercept the lost operator...
+        </div>
+      </div>
+
+      <div class="warning-text">
+        CONNECTION LOST // ENTITY DETECTED
+      </div>
+
+      <button class="sound-button" type="button" data-sound-toggle aria-pressed="false">
+        ♫ SOUND: OFF
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>DO NOT TRUST THE SIGNAL</span>
+    <span>FREQ: 104.4 MHZ</span>
+  </footer>
+
+  <div id="ghost" class="ghost" aria-hidden="true">
+    <div class="ghost-face">
+      <div class="ghost-eyes"></div>
+      <div class="ghost-mouth"></div>
+    </div>
+  </div>
+  <div id="creatureDoor" class="creature-door" aria-hidden="true"></div>
+  <div id="creatureWindow" class="creature-window" aria-hidden="true"></div>
+
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <div id="horror-transition" aria-hidden="true"></div>
+
+  <audio id="ambience" src="sounds/mixhaunted-sound.mp3" loop preload="auto"></audio>
+  <audio id="laugh" src="sounds/ghost-girl-laugh.mp3" preload="auto"></audio>
+  <audio id="ghostSound" src="sounds/ghost-sound.mp3" preload="auto"></audio>
+  <audio id="scareSound" src="sounds/sqish-sound.mp3" preload="auto"></audio>
+
+  <script src="js/sound-engine.js"></script>
+  <script src="js/404.js"></script>
+</body>
+</html>

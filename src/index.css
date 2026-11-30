@@ -1,0 +1,257 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #050507;
+    color: #e5e2dc;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* CRT Scanlines & Film Grain */
+.horror-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.32) 3px,
+    rgba(0, 0, 0, 0.32) 4px
+  );
+  pointer-events: none;
+}
+
+.horror-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(4, 3, 5, 0.65) 75%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes filmGrainShift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1.5%); }
+  40% { transform: translate(1.5%, -2%); }
+  60% { transform: translate(-1.5%, -1%); }
+  80% { transform: translate(2%, 1.5%); }
+}
+
+.horror-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 3px 3px;
+  animation: filmGrainShift 0.35s steps(4) infinite;
+  pointer-events: none;
+}
+
+@keyframes lampFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.25;
+  }
+  22% {
+    opacity: 0.08;
+  }
+  57% {
+    opacity: 0.65;
+  }
+}
+
+.animate-lamp-flicker {
+  animation: lampFlicker 6.5s infinite;
+}
+
+@keyframes glitchJitter {
+  0%, 92%, 100% {
+    transform: translate3d(0, 0, 0);
+    text-shadow: 0 0 24px rgba(185, 28, 28, 0.45);
+  }
+  93% {
+    transform: translate3d(-3px, 1px, 0) skewX(-2deg);
+    text-shadow: -3px 0 rgba(220, 38, 38, 0.85), 3px 0 rgba(125, 211, 252, 0.45);
+  }
+  95% {
+    transform: translate3d(3px, -1px, 0) skewX(2deg);
+    text-shadow: 3px 0 rgba(220, 38, 38, 0.9), -2px 0 rgba(180, 220, 255, 0.35);
+  }
+  97% {
+    transform: translate3d(-1px, 0, 0);
+  }
+}
+
+.animate-glitch-title {
+  animation: glitchJitter 5.2s infinite;
+}
+
+@keyframes bloodDrip {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scaleY(1.15);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleY(1.25) translateY(4px);
+    opacity: 0;
+  }
+}
+
+.animate-blood-drip {
+  transform-origin: top center;
+  animation: bloodDrip 4.4s ease-in infinite;
+}
+
+@keyframes cameraShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  10% { transform: translate3d(-8px, 5px, 0) rotate(-0.6deg); }
+  20% { transform: translate3d(9px, -6px, 0) rotate(0.7deg); }
+  30% { transform: translate3d(-7px, -4px, 0) rotate(-0.4deg); }
+  40% { transform: translate3d(6px, 6px, 0) rotate(0.5deg); }
+  50% { transform: translate3d(-5px, 2px, 0) rotate(-0.3deg); }
+  60% { transform: translate3d(5px, -3px, 0) rotate(0.3deg); }
+  75% { transform: translate3d(-3px, 2px, 0); }
+}
+
+.animate-camera-shake {
+  animation: cameraShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes breathingSway {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.01); }
+  50% { transform: translate3d(0, 4px, 0) scale(1.022); }
+}
+
+.animate-breathing-sway {
+  animation: breathingSway 5.5s ease-in-out infinite;
+}
+
+/* Custom Range Slider for Emergency Receiver Dial */
+input[type='range'].receiver-dial {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].receiver-dial::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1b1719 0%, #3a1214 78%, #7f1d1d 82%, #1b1719 86%, #171518 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+input[type='range'].receiver-dial::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
+  border: 1px solid #fca5a5;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.75);
+}
+
+input[type='range'].receiver-dial::-moz-range-track {
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1b1719 0%, #3a1214 78%, #7f1d1d 82%, #1b1719 86%, #171518 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+input[type='range'].receiver-dial::-moz-range-thumb {
+  width: 18px;
+  height: 28px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
+  border: 1px solid #fca5a5;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.75);
+}
+
+@keyframes vhsTearShift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+    opacity: 0.7;
+  }
+  25% {
+    transform: translate3d(-14px, 0, 0) skewX(-6deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(18px, 1px, 0) skewX(8deg);
+    opacity: 0.55;
+  }
+  75% {
+    transform: translate3d(-9px, -1px, 0) skewX(-3deg);
+    opacity: 0.9;
+  }
+}
+
+.animate-vhs-tear {
+  animation: vhsTearShift 0.22s steps(3) infinite;
+}
+
+@keyframes chromaticSplit {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  66% {
+    transform: translate3d(2px, -1px, 0);
+  }
+}
+
+.animate-chromatic-split {
+  animation: chromaticSplit 0.16s steps(2) infinite;
+}
+
+@keyframes trackingRoll {
+  0% {
+    transform: translateY(-15vh);
+  }
+  100% {
+    transform: translateY(110vh);
+  }
+}
+
+.animate-tracking-roll {
+  animation: trackingRoll 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horror-grain,
+  .animate-lamp-flicker,
+  .animate-glitch-title,
+  .animate-blood-drip,
+  .animate-camera-shake,
+  .animate-breathing-sway,
+  .animate-vhs-tear,
+  .animate-chromatic-split,
+  .animate-tracking-roll {
+    animation: none !important;
+  }
+}

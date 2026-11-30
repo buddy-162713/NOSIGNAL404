@@ -1,0 +1,6 @@
+{
+  "name": "NO SIGNAL 404 | The Last Light",
+  "description": "Atmospheric 404 horror experience and first-person survival horror game featuring realistic Web Audio synthesis, girl ghost laugh, dynamic lighting, and emergency radio tuning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
